@@ -145,6 +145,142 @@
     -fx-text-fill: -error;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
+    -fx-background-color: #fdecea;
+    -fx-border-color: #e8a29c;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 8 4 8;
+    -fx-max-width: infinity;
+}
+
+.field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.field-hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+}
+
+.form {
+    -fx-spacing: 6;
+    -fx-max-width: 420;
+    -fx-pref-width: 420;
+}
+
+.info-box {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14 18 14 18;
+    -fx-spacing: 6;
+}
+
+.info-box-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+}
+
+.header-tag {
+    -fx-border-color: -navy-light;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: -navy;
+}
+
+.header-coins {
+    -fx-font-size: 17px;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 8 4 8;
+}
+
+.link-button .button-text {
+    -fx-font-size: 15px;
+    -fx-underline: true;
+}
+
+.link-button:hover {
+    -fx-background-color: transparent;
+}
+
+.link-button:focused {
+    -fx-border-color: -focus;
+}
+
+.lock-icon {
+    -fx-fill: -muted;
+}
+
+.login-logo {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.pin-message {
+    -fx-font-size: 17px;
+    -fx-fill: -text;
+}
+
+/* ---------- Select Stage ---------- */
+
+.pond-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.pond-name.locked,
+.stage-card.locked .stage-title,
+.stage-card.locked .stage-detail {
+    -fx-text-fill: -muted;
+}
+
+.stage-card {
+    -fx-padding: 8;
+    -fx-alignment: top-left;
+}
+
+.stage-card.locked {
+    -fx-background-color: #eef1f5;
+    -fx-border-color: -line;
+}
+
+.stage-card:focused {
+    -fx-border-color: -focus;
+    -fx-border-width: 3;
+}
+
+.stage-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.stage-detail {
+    -fx-font-size: 13px;
+}
+
+.stage-status {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.stage-status.cleared {
+    -fx-text-fill: -success;
+}
+
+.stage-thumb-text {
+    -fx-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
 .text-field.has-error,
