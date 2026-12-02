@@ -155,6 +155,6 @@ public class LoginScreen extends BaseScreen {
      */
     private void openForgotPassword() {
         screens.show(new ParentalPinScreen(screens, "to reset a player's password",
-                () -> new PlaceholderScreen(screens, "Reset Password", "W6, W7", "Juvan")));
+                () -> new ResetPasswordScreen(screens, screens::back)));
     }
 }
