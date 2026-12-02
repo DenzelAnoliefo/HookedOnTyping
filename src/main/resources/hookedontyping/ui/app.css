@@ -1,0 +1,227 @@
+/*
+ * HookedOnTyping stylesheet. Every screen and pop-up uses this one file, so
+ * change colours and fonts here instead of in Java code (spec 3.2.4).
+ *
+ * Colours were picked for strong contrast and so nothing depends on red vs
+ * green alone (spec 3.2.18). Errors also start with "!".
+ *
+ * AI use: first drafted with Claude (Anthropic) from our wireframes.
+ * Author: Jawad Chams
+ */
+
+.root {
+    -navy: #1b2f4a;
+    -navy-light: #2c4a70;
+    -paper: #f6f8fb;
+    -surface: #ffffff;
+    -line: #b8c4d3;
+    -text: #1a2330;
+    -muted: #55657a;
+    -focus: #f2a900;
+    -error: #b3261e;
+    -success: #1f6f43;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-size: 16px;
+    -fx-background-color: -paper;
+    -fx-text-fill: -text;
+}
+
+/* ---------- Screen layout (BaseScreen) ---------- */
+
+.screen {
+    -fx-background-color: -paper;
+}
+
+.screen-header {
+    -fx-padding: 18 32 12 32;
+    -fx-spacing: 16;
+}
+
+.screen-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.game-title {
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.footer {
+    -fx-alignment: center;
+    -fx-padding: 10 0 12 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.muted {
+    -fx-text-fill: -muted;
+}
+
+.label {
+    -fx-text-fill: -text;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-background-color: -surface;
+    -fx-border-color: -navy-light;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 20 12 20;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.button .button-text {
+    -fx-fill: -navy;
+    -fx-font-size: 18px;
+}
+
+.button:hover {
+    -fx-background-color: #e6edf6;
+}
+
+.button:pressed {
+    -fx-background-color: #cfdcec;
+}
+
+.button.primary {
+    -fx-background-color: -navy;
+    -fx-border-color: -navy;
+}
+
+.button.primary .button-text,
+.button.primary {
+    -fx-fill: white;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: -navy-light;
+}
+
+/* A thick gold outline shows which control has the keyboard focus. */
+.button:focused,
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: -focus;
+    -fx-border-width: 3;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.back-button {
+    -fx-padding: 8 16 8 16;
+}
+
+.back-button .button-text {
+    -fx-font-size: 16px;
+}
+
+/* ---------- Text boxes and errors ---------- */
+
+.text-field,
+.password-field {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12 10 12;
+}
+
+.field-error {
+    -fx-text-fill: -error;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.text-field.has-error,
+.password-field.has-error {
+    -fx-border-color: -error;
+    -fx-border-width: 2;
+}
+
+/* ---------- "Progress saved" corner message ---------- */
+
+.saved-message {
+    -fx-background-color: -success;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18 10 18;
+    -fx-background-radius: 8;
+    -fx-translate-x: -24;
+    -fx-translate-y: -52;
+}
+
+/* ---------- Pop-ups (Dialogs) ---------- */
+
+.game-dialog {
+    -fx-background-color: -paper;
+}
+
+.game-dialog .header-panel {
+    -fx-background-color: -surface;
+}
+
+.game-dialog .header-panel .label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.game-dialog .button {
+    -fx-text-fill: -navy;
+    -fx-padding: 8 18 8 18;
+}
+
+.game-dialog .button.primary {
+    -fx-text-fill: white;
+}
+
+/* ---------- Main Menu ---------- */
+
+.menu-buttons .button {
+    -fx-pref-height: 48px;
+}
+
+.credits-box {
+    -fx-padding: 14 0 10 0;
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.credits {
+    -fx-font-size: 14px;
+    -fx-text-fill: -muted;
+}
+
+.placeholder-heading {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Fishing scene shapes */
+.scene-sky { -fx-fill: linear-gradient(to bottom, #8ecae6, #d9f0fa); }
+.scene-water { -fx-fill: linear-gradient(to bottom, #2a7fb0, #164a6e); }
+.scene-sun { -fx-fill: #ffd166; }
+.scene-boat { -fx-fill: #8c5a3c; -fx-stroke: #5e3a24; -fx-stroke-width: 2; }
+.scene-boat-seat { -fx-fill: #e76f51; }
+.scene-rod { -fx-stroke: #3d2b1f; -fx-stroke-width: 3; }
+.scene-line { -fx-stroke: #fdfdfd; -fx-stroke-width: 1; }
+.scene-bobber { -fx-fill: #e63946; -fx-stroke: white; -fx-stroke-width: 2; }
+.scene-fish { -fx-stroke: #0b2236; -fx-stroke-width: 1; }
+.scene-fish-0 { -fx-fill: #f4a261; }
+.scene-fish-1 { -fx-fill: #ffd166; }
+.scene-fish-2 { -fx-fill: #90e0ef; }
+.scene-fish-eye { -fx-fill: #0b2236; }
