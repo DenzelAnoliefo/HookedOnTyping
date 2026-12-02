@@ -1,6 +1,8 @@
 package hookedontyping.ui;
 
+import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -88,6 +90,49 @@ public final class UiKit {
             label.setText("! " + message);
             label.setVisible(true);
         }
+    }
+
+    /**
+     * Shows or hides an error for one text box: the message under it and a
+     * red outline on the box itself (W3b, W5b).
+     *
+     * @param field   the text box
+     * @param label   its error label from fieldError()
+     * @param message the message, or null to clear the error
+     */
+    public static void showFieldError(TextInputControl field, Label label, String message) {
+        showFieldError(label, message);
+        field.getStyleClass().remove("has-error");
+        if (message != null && !message.isBlank()) {
+            field.getStyleClass().add("has-error");
+        }
+    }
+
+    /**
+     * Makes a small grey label that goes under a text box with a hint, for
+     * example "letters and numbers only".
+     *
+     * @param text the hint
+     * @return the label
+     */
+    public static Label hint(String text) {
+        Label label = new Label(text);
+        label.getStyleClass().add("field-hint");
+        return label;
+    }
+
+    /**
+     * Makes the bold label that goes above a text box.
+     *
+     * @param text  the label text, for example "Username"
+     * @param field the text box it names (read out by screen readers)
+     * @return the label
+     */
+    public static Label fieldLabel(String text, Node field) {
+        Label label = new Label(text);
+        label.getStyleClass().add("field-label");
+        label.setLabelFor(field);
+        return label;
     }
 
     /**
