@@ -114,6 +114,11 @@ public class Fish {
         return x;
     }
 
+    /** @return +1 if the fish swims right, -1 if it swims left */
+    public int getDirection() {
+        return direction;
+    }
+
     /** @param x new position across the pond */
     public void setX(double x) {
         this.x = x;
