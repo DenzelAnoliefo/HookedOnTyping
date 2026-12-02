@@ -51,6 +51,13 @@ public abstract class BaseScreen implements Screen {
     public static final String DEFAULT_FOOTER =
             "Tab or arrow keys = move   |   Enter = select   |   underlined letter = shortcut   |   Esc = back";
 
+    /** Footer for screens with text boxes, where plain letters type instead. */
+    public static final String FORM_FOOTER =
+            "Esc = Back   |   Tab = move   |   Enter = select   |   Alt + underlined letter = shortcut";
+
+    /** Width of each side of the header, so the title stays centred. */
+    private static final double SIDE_WIDTH = 180;
+
     /** The screen manager, for moving to other screens. */
     protected final ScreenManager screens;
 
@@ -95,26 +102,60 @@ public abstract class BaseScreen implements Screen {
     protected Node buildHeader() {
         Label heading = new Label(title);
         heading.getStyleClass().add("screen-title");
-        Region left = new Region();
-        Region right = new Region();
-        HBox.setHgrow(left, Priority.ALWAYS);
-        HBox.setHgrow(right, Priority.ALWAYS);
-        HBox header = new HBox(left, heading, right);
-        header.getStyleClass().add("screen-header");
-        header.setAlignment(Pos.CENTER);
-        header.setFillHeight(false);
+
+        // Both sides get the same fixed width so the title stays centred.
+        HBox leftSide = new HBox();
+        HBox rightSide = new HBox();
+        leftSide.setAlignment(Pos.CENTER_LEFT);
+        rightSide.setAlignment(Pos.CENTER_RIGHT);
+        for (HBox side : new HBox[] {leftSide, rightSide}) {
+            side.setMinWidth(SIDE_WIDTH);
+            side.setPrefWidth(SIDE_WIDTH);
+        }
         if (hasBackButton) {
-            Button back = UiKit.button("Back", (char) 0);
+            Button back = UiKit.button("< Back", (char) 0);
             back.setMaxWidth(Region.USE_PREF_SIZE);
             back.getStyleClass().add("back-button");
             back.setOnAction(e -> onEscape(screens));
-            header.getChildren().add(0, back);
-            // Keep the title centred by giving the right side the same width.
-            Region balance = new Region();
-            balance.minWidthProperty().bind(back.widthProperty());
-            header.getChildren().add(balance);
+            leftSide.getChildren().add(back);
         }
+        Node right = buildHeaderRight();
+        if (right != null) {
+            rightSide.getChildren().add(right);
+        }
+
+        Region spaceLeft = new Region();
+        Region spaceRight = new Region();
+        HBox.setHgrow(spaceLeft, Priority.ALWAYS);
+        HBox.setHgrow(spaceRight, Priority.ALWAYS);
+        HBox header = new HBox(leftSide, spaceLeft, heading, spaceRight, rightSide);
+        header.getStyleClass().add("screen-header");
+        header.setAlignment(Pos.CENTER);
+        header.setFillHeight(false);
         return header;
+    }
+
+    /**
+     * What goes on the right side of the header, for example the coin count
+     * or the Parent/Teacher tag. Override it to add something there.
+     *
+     * @return the node to show, or null for nothing
+     */
+    protected Node buildHeaderRight() {
+        return null;
+    }
+
+    /**
+     * Makes the "Parent/Teacher" tag that every screen behind the PIN shows
+     * in its header (wireframes W5, W6, W13). Return it from
+     * buildHeaderRight().
+     *
+     * @return the tag
+     */
+    protected static Node parentTeacherTag() {
+        Label tag = new Label("Parent/Teacher");
+        tag.getStyleClass().add("header-tag");
+        return tag;
     }
 
     /**

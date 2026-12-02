@@ -91,12 +91,18 @@ public class MainMenuScreen extends BaseScreen {
         Button parent = UiKit.button("Parent/Teacher Controls", 'P');
         Button exit = UiKit.button("Exit", 'X');
 
-        loginButton.setOnAction(e -> screens.showPlaceholder("Login", "W3", "Jawad"));
-        create.setOnAction(e -> screens.showPlaceholder("Enter Parental PIN (then Create Account)", "W4, W5", "Jawad"));
-        forgot.setOnAction(e -> screens.showPlaceholder("Enter Parental PIN (then Reset Password)", "W4, W6, W7", "Jawad, Juvan"));
+        loginButton.setOnAction(e -> screens.show(new LoginScreen(screens)));
+        create.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
+                "to create a new player account", () -> new CreateAccountScreen(screens, true))));
+        // Juvan: swap the placeholders below for ResetPasswordScreen and ParentControlsScreen.
+        forgot.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
+                "to reset a player's password",
+                () -> new PlaceholderScreen(screens, "Reset Password", "W6, W7", "Juvan"))));
         highScores.setOnAction(e -> screens.showPlaceholder("High Scores", "W12", "Juvan"));
         instructions.setOnAction(e -> screens.showPlaceholder("Instructions", "W2", "Vincent"));
-        parent.setOnAction(e -> screens.showPlaceholder("Enter Parental PIN (then Parent/Teacher Controls)", "W4, W13", "Jawad, Juvan"));
+        parent.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
+                "to open Parent/Teacher Controls",
+                () -> new PlaceholderScreen(screens, "Parent/Teacher Controls", "W13", "Juvan"))));
         exit.setOnAction(e -> HookedOnTypingApp.exitGame(screens));
 
         addShortcut(KeyCode.L, loginButton);
