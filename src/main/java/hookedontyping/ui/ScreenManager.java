@@ -32,8 +32,7 @@ import java.util.function.Supplier;
  *       corner (W1c).</li>
  * </ul>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

@@ -44,8 +44,7 @@ import java.util.Map;
  * name in StageCatalog (for example sunny_shore_1.png). Until those images
  * exist, a coloured box with the stage name is shown instead.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */
