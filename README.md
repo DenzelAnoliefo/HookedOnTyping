@@ -17,6 +17,10 @@ mvn javafx:run
 
 Saved data goes in the `data` folder inside the project folder. Delete that folder to start fresh.
 
+## Parental PIN
+
+The parental PIN is **2212**. The game asks for it when you open Create Account, Forgot Password or Parent/Teacher Controls. It's the same on every computer and can't be changed in the game.
+
 ## Run the tests
 
 ```
