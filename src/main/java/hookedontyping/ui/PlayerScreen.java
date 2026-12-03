@@ -2,6 +2,7 @@ package hookedontyping.ui;
 
 import hookedontyping.model.PlayerAccount;
 import hookedontyping.model.SaveTrigger;
+import hookedontyping.model.StageCatalog;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
@@ -10,10 +11,14 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 
+// AI use: Wenxi Yu used ChatGPT to draft this Player Screen.
+// Prompt summary: build player stats, navigation, and logout using the team's JavaFX code.
+
 public class PlayerScreen extends BaseScreen {
 
     private final Label welcome = new Label();
     private final Label coins = new Label();
+    private final Label stats = new Label();
 
     public PlayerScreen(ScreenManager screens) {
         super(screens, "Player Screen", false);
@@ -21,6 +26,14 @@ public class PlayerScreen extends BaseScreen {
 
     @Override
     protected Node buildContent() {
+    Button startGame = UiKit.primaryButton("Start New Game", 'S');
+    startGame.setOnAction(e -> {
+    	int level = context.getCurrentPlayer(). getSavedProgress().resumeFromLastLevel();
+    String stageName = StageCatalog.getStage(level).getName();
+    screens.show(new PlaceholderScreen(screens, "Gameplay: " + stageName, "W10", "Denzel"));
+});
+startGame.setMaxWidth(320);
+addShortcut(KeyCode.S, startGame);
     Button selectStage = UiKit.button("Select Stage", 'G');
     selectStage.setOnAction(e -> screens.show(new SelectStageScreen(screens)));
 
@@ -44,8 +57,8 @@ public class PlayerScreen extends BaseScreen {
     addShortcut(KeyCode.E, shop);
     addShortcut(KeyCode.O, logOut);
 
-    VBox content = new VBox(25, welcome, coins,
-            selectStage, fishBook, shop, logOut);
+    VBox content = new VBox(25, welcome, coins, stats,
+        startGame, selectStage, fishBook, shop, logOut);
     content.setAlignment(Pos.CENTER);
     return content;
     }
@@ -55,6 +68,9 @@ public class PlayerScreen extends BaseScreen {
         if (player != null) {
             welcome.setText("Welcome, " + player.getUsername() + "!");
             coins.setText("Coins: " + player.getCoins());
+	    var typing = player.getTypingStatistics();
+	    stats.setText(typing.hasData() ? String.format("Typing: %.1f WPM  |       Accuracy: %.1f%%  |  Best score: %d", typing.getWPM(), typing.getAccuracy(), player.getHighestScore())
+        : "No typing stats yet. Play a stage to get started!");
         }
     }
 

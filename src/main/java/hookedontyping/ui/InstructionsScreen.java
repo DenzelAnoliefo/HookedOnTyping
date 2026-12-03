@@ -8,6 +8,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+// AI use: Wenxi Yu used ChatGPT to draft this Instructions screen.
+// Prompt summary: create ten pages of game instructions and page navigation.
+
 public class InstructionsScreen extends BaseScreen {
 
     private final String[] pages = {

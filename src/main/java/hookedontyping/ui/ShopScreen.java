@@ -8,6 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 
+// AI use: Wenxi Yu used ChatGPT to draft this Shop screen.
+// Prompt summary: display equipment prices and handle purchase, errors, and saving.
+
 public class ShopScreen extends BaseScreen {
 
     private final Label coins = new Label();
