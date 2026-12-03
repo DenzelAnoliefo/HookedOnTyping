@@ -99,7 +99,7 @@ public class MainMenuScreen extends BaseScreen {
                 "to reset a player's password",
                 () -> new PlaceholderScreen(screens, "Reset Password", "W6, W7", "Juvan"))));
         highScores.setOnAction(e -> screens.showPlaceholder("High Scores", "W12", "Juvan"));
-        instructions.setOnAction(e -> screens.showPlaceholder("Instructions", "W2", "Vincent"));
+        instructions.setOnAction(e -> screens.show(new InstructionsScreen(screens)));
         parent.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
                 "to open Parent/Teacher Controls",
                 () -> new PlaceholderScreen(screens, "Parent/Teacher Controls", "W13", "Juvan"))));
