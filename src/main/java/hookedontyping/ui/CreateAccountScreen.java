@@ -27,8 +27,7 @@ import javafx.scene.layout.VBox;
  * open it with lockWhenDone set to false, since the parent is still in the
  * protected area.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

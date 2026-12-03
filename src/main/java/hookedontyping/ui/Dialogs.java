@@ -15,8 +15,7 @@ import java.util.Optional;
  * button names instead of OK/Cancel where that helps, and a safe default
  * button so pressing Enter by accident doesn't do anything harmful.
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

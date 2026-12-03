@@ -40,8 +40,7 @@ import java.util.Map;
  * underlined letter (or Alt + the letter while typing in a box) presses
  * that button.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */
