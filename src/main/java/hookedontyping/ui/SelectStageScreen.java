@@ -118,7 +118,7 @@ public class SelectStageScreen extends BaseScreen {
     }
 
     /**
-     * Opens a stage. Denzel: replace the placeholder line with your
+     * Opens the Gameplay screen for a stage.
      *
      * @param stage the stage to play
      */
