@@ -1,0 +1,82 @@
+package hookedontyping.ui;
+
+import hookedontyping.model.PlayerAccount;
+import hookedontyping.model.SaveTrigger;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.VBox;
+
+public class PlayerScreen extends BaseScreen {
+
+    private final Label welcome = new Label();
+    private final Label coins = new Label();
+
+    public PlayerScreen(ScreenManager screens) {
+        super(screens, "Player Screen", false);
+    }
+
+    @Override
+    protected Node buildContent() {
+        Button selectStage = UiKit.button("Select Stage", 'G');
+        selectStage.setOnAction(e -> screens.show(new SelectStageScreen(screens)));
+
+        Button logOut = UiKit.button("Log Out", 'O');
+        logOut.setOnAction(e -> logOut());
+
+        selectStage.setMaxWidth(320);
+        logOut.setMaxWidth(320);
+
+        addShortcut(KeyCode.G, selectStage);
+        addShortcut(KeyCode.O, logOut);
+
+        VBox content = new VBox(25, welcome, coins, selectStage, logOut);
+        content.setAlignment(Pos.CENTER);
+        return content;
+    }
+
+    @Override
+    public void onShow() {
+        PlayerAccount player = context.getCurrentPlayer();
+        if (player != null) {
+            welcome.setText("Welcome, " + player.getUsername() + "!");
+            coins.setText("Coins: " + player.getCoins());
+        }
+    }
+
+    @Override
+    public void onEscape(ScreenManager screens) {
+        logOut();
+    }
+
+    private void logOut() {
+        if (!Dialogs.confirm(screens.getWindow(), "Log Out",
+                "Do you want to log out?", "Your progress will be saved.",
+                "Log Out", "Cancel")) {
+            return;
+        }
+
+        PlayerAccount player = context.getCurrentPlayer();
+        boolean saved = context.getAccountManager()
+                .saveProgress(player, SaveTrigger.LOGOUT);
+
+        if (!saved) {
+            int choice = Dialogs.choose(screens.getWindow(), Alert.AlertType.WARNING,
+                    "Save Failed", "Your progress could not be saved.",
+                    "You can stay and try again.",
+                    "Cancel", "Log out without saving", "Cancel");
+            if (choice != 0) {
+                return;
+            }
+        }
+
+        context.setCurrentPlayer(null);
+        screens.resetTo(new MainMenuScreen(screens));
+        if (saved) {
+            screens.showSavedMessage();
+        }
+    }
+}

@@ -145,7 +145,7 @@ public class LoginScreen extends BaseScreen {
         context.setCurrentPlayer(account);
         usernameField.clear();
         // Replace, so Back from the Player Screen doesn't return to Login.
-        screens.replace(new PlaceholderScreen(screens, "Player Screen", "W8", "Vincent"));
+        screens.replace(new PlayerScreen(screens));
         screens.showCornerMessage("Welcome, " + account.getUsername() + "!");
     }
 
