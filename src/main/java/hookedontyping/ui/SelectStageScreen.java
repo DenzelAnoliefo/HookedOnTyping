@@ -118,15 +118,13 @@ public class SelectStageScreen extends BaseScreen {
     }
 
     /**
-     * Opens a stage. Denzel: replace the placeholder line with your
-     * Gameplay screen, for example
-     * screens.show(new GameplayScreen(screens, stage)).
+     * Opens the Gameplay screen for a stage.
      *
      * @param stage the stage to play
      */
     protected void openStage(Stage stage) {
         context.getCurrentPlayer().getSavedProgress().setCurrentLevel(stage.getNumber());
-        screens.show(new PlaceholderScreen(screens, "Gameplay: " + stage.getName(), "W10", "Denzel"));
+        screens.show(new GameplayScreen(screens, stage));
     }
 
     /**

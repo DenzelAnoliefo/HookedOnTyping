@@ -41,7 +41,7 @@ public final class Dialogs {
     public static boolean confirm(Window owner, String title, String question, String details,
                                   String yesText, String noText) {
         return choose(owner, Alert.AlertType.CONFIRMATION, title, question, details,
-                noText, yesText, noText) == 1;
+                noText, yesText, noText) == 0;
     }
 
     /**
