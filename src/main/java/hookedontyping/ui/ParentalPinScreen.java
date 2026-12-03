@@ -26,8 +26,9 @@ import java.util.function.Supplier;
  * outlines the box in red, shows a message and clears it (W4a). There's no
  * limit on tries.</p>
  *
- * <p>The first time the game runs there's no PIN yet, so this screen asks
- * the parent to choose one and type it twice instead.</p>
+ * <p>The game comes with a preset PIN (see AppContext.PARENTAL_PIN). If there
+ * ever was no PIN, this screen would ask the parent to choose one and type
+ * it twice instead.</p>
  *
  * <p>Example, from a button on another screen:</p>
  * <pre>
