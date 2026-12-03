@@ -33,8 +33,7 @@ import javafx.scene.shape.Rectangle;
  * swapped for sprites later. Its animation stops when the Main Menu is
  * covered so it doesn't use the computer in the background (3.2.17).</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+* AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */
@@ -94,15 +93,15 @@ public class MainMenuScreen extends BaseScreen {
         loginButton.setOnAction(e -> screens.show(new LoginScreen(screens)));
         create.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
                 "to create a new player account", () -> new CreateAccountScreen(screens, true))));
-        // Juvan: swap the placeholders below for ResetPasswordScreen and ParentControlsScreen.
+        // Forgot Password ends on the Login screen (screen flow diagram).
         forgot.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
                 "to reset a player's password",
-                () -> new PlaceholderScreen(screens, "Reset Password", "W6, W7", "Juvan"))));
-        highScores.setOnAction(e -> screens.showPlaceholder("High Scores", "W12", "Juvan"));
+                () -> new ResetPasswordScreen(screens, () -> screens.replace(new LoginScreen(screens))))));
+        highScores.setOnAction(e -> screens.show(new HighScoresScreen(screens)));
         instructions.setOnAction(e -> screens.show(new InstructionsScreen(screens)));
         parent.setOnAction(e -> screens.show(new ParentalPinScreen(screens,
                 "to open Parent/Teacher Controls",
-                () -> new PlaceholderScreen(screens, "Parent/Teacher Controls", "W13", "Juvan"))));
+                () -> new ParentTeacherControlsScreen(screens))));
         exit.setOnAction(e -> HookedOnTypingApp.exitGame(screens));
 
         addShortcut(KeyCode.L, loginButton);

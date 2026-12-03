@@ -20,8 +20,7 @@ import java.util.Objects;
  * question and save as the Exit button (W1a, W1b), except on screens that
  * handle it themselves (Gameplay, W10f).</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

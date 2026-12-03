@@ -5,7 +5,9 @@
  * Colours were picked for strong contrast and so nothing depends on red vs
  * green alone (spec 3.2.18). Errors also start with "!".
  *
- * AI use: first drafted with Claude (Anthropic) from our wireframes.
+ * AI use: Claude Code (Anthropic) was used to generate the first draft of
+ * this file. It was then reviewed, tested and edited by the team, who also
+ * added their own changes.
  * Author: Jawad Chams
  */
 
@@ -321,6 +323,12 @@
     -fx-padding: 8 18 8 18;
 }
 
+/* The focus outline is 1.5px thicker, so the padding is 1.5px smaller.
+   Otherwise the button text gets cut off ("Can..."). */
+.game-dialog .button:focused {
+    -fx-padding: 6.5 16.5 6.5 16.5;
+}
+
 .game-dialog .button.primary {
     -fx-text-fill: white;
 }
@@ -345,6 +353,127 @@
 .placeholder-heading {
     -fx-font-size: 24px;
     -fx-font-weight: bold;
+}
+
+/* ---------- Juvan's screens: High Scores, Parent/Teacher Controls,
+   Player Progress/Statistics, Reset Password, stat tiles ---------- */
+
+.wide-page {
+    -fx-max-width: 760;
+    -fx-pref-width: 760;
+    -fx-padding: 16 0 0 0;
+}
+
+.controls-page {
+    -fx-padding: 16 32 0 32;
+}
+
+.side-buttons {
+    -fx-min-width: 290;
+    -fx-pref-width: 290;
+}
+
+.section-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.info-note {
+    -fx-background-color: #eef1f5;
+    -fx-border-color: -line;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 10 6 10;
+    -fx-font-weight: bold;
+}
+
+.reset-step-two {
+    -fx-spacing: 20;
+    -fx-padding: 24 0 0 0;
+    -fx-max-width: 420;
+    -fx-pref-width: 420;
+}
+
+.step-text {
+    -fx-font-size: 17px;
+    -fx-fill: -text;
+}
+
+.step-text-bold {
+    -fx-font-weight: bold;
+}
+
+.data-table {
+    -fx-font-size: 15px;
+    -fx-border-color: -line;
+}
+
+.data-table .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.data-table .table-row-cell:selected {
+    -fx-background-color: -navy-light;
+}
+
+.data-table .table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* A thick gold outline shows the table has the keyboard focus, like buttons. */
+.data-table:focused,
+.player-picker:focused {
+    -fx-border-color: -focus;
+    -fx-border-width: 3;
+}
+
+.player-picker {
+    -fx-pref-width: 260;
+    -fx-font-size: 16px;
+}
+
+.page-scroller,
+.page-scroller > .viewport {
+    -fx-background-color: -paper;
+    -fx-background: -paper;
+}
+
+.stat-tiles {
+    -fx-hgap: 16;
+    -fx-vgap: 16;
+}
+
+.stat-tile {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 8 12 8;
+    -fx-pref-width: 170;
+    -fx-min-height: 96;
+}
+
+.stat-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+    -fx-text-alignment: center;
+}
+
+.stat-value.high-score {
+    -fx-text-fill: -success;
+}
+
+.stat-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: -muted;
+}
+
+.stat-note {
+    -fx-font-size: 15px;
+    -fx-text-fill: -muted;
 }
 
 /* Fishing scene shapes */
