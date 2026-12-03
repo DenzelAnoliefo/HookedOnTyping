@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 public class InstructionsScreen extends BaseScreen {
 
     private final String[] pages = {
-    "Welcome! Log in to start your fishing adventure.",
+    "Welcome to HookedOnTyping! Learn how to play and catch fish.",
     "Choose a stage and visit a pond to start fishing.",
     "See a word by a fish? Type the word to try to catch it!",
     "Watch your lives while you play. Keep practising!",

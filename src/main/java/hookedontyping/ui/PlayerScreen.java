@@ -41,8 +41,10 @@ addShortcut(KeyCode.S, startGame);
     fishBook.setOnAction(e ->
             screens.show(new FishCollectionBookScreen(screens)));
 
-    Button shop = UiKit.button("Shop", 'E');
+    Button shop = UiKit.button("Shop", 'H');
     shop.setOnAction(e -> screens.show(new ShopScreen(screens)));
+    Button instructions = UiKit.button("Instructions", 'I');
+    instructions.setOnAction(e -> screens.show(new InstructionsScreen(screens)));
 
     Button logOut = UiKit.button("Log Out", 'O');
     logOut.setOnAction(e -> logOut());
@@ -50,15 +52,17 @@ addShortcut(KeyCode.S, startGame);
     selectStage.setMaxWidth(320);
     fishBook.setMaxWidth(320);
     shop.setMaxWidth(320);
+    instructions.setMaxWidth(320);
     logOut.setMaxWidth(320);
 
     addShortcut(KeyCode.G, selectStage);
     addShortcut(KeyCode.F, fishBook);
-    addShortcut(KeyCode.E, shop);
+    addShortcut(KeyCode.H, shop);
+    addShortcut(KeyCode.I, instructions);
     addShortcut(KeyCode.O, logOut);
 
     VBox content = new VBox(25, welcome, coins, stats,
-        startGame, selectStage, fishBook, shop, logOut);
+        startGame, selectStage, fishBook, shop, instructions, logOut);
     content.setAlignment(Pos.CENTER);
     return content;
     }
