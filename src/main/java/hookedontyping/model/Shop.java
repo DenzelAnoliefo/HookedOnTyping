@@ -3,6 +3,15 @@ package hookedontyping.model;
 public class Shop {
     private final AccountManager manager;
     public Shop(AccountManager manager) { this.manager = manager; }
+    public int getRodCost(PlayerAccount player) {
+    int level = player.getEquipment().getRodLevel();
+    return level >= 3 ? 0 : (level == 1 ? 500 : 1000);
+}
+
+public int getBaitCost(PlayerAccount player) {
+    int level = player.getEquipment().getBaitLevel();
+    return level >= 3 ? 0 : (level == 1 ? 800 : 1500);
+}
     public boolean upgradeRod(PlayerAccount player) { return purchase(player, true); }
     public boolean upgradeBait(PlayerAccount player) { return purchase(player, false); }
     private boolean purchase(PlayerAccount player, boolean rod) {

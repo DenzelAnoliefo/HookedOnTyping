@@ -21,23 +21,34 @@ public class PlayerScreen extends BaseScreen {
 
     @Override
     protected Node buildContent() {
-        Button selectStage = UiKit.button("Select Stage", 'G');
-        selectStage.setOnAction(e -> screens.show(new SelectStageScreen(screens)));
+    Button selectStage = UiKit.button("Select Stage", 'G');
+    selectStage.setOnAction(e -> screens.show(new SelectStageScreen(screens)));
 
-        Button logOut = UiKit.button("Log Out", 'O');
-        logOut.setOnAction(e -> logOut());
+    Button fishBook = UiKit.button("Fish Collection Book", 'F');
+    fishBook.setOnAction(e ->
+            screens.show(new FishCollectionBookScreen(screens)));
 
-        selectStage.setMaxWidth(320);
-        logOut.setMaxWidth(320);
+    Button shop = UiKit.button("Shop", 'E');
+    shop.setOnAction(e -> screens.show(new ShopScreen(screens)));
 
-        addShortcut(KeyCode.G, selectStage);
-        addShortcut(KeyCode.O, logOut);
+    Button logOut = UiKit.button("Log Out", 'O');
+    logOut.setOnAction(e -> logOut());
 
-        VBox content = new VBox(25, welcome, coins, selectStage, logOut);
-        content.setAlignment(Pos.CENTER);
-        return content;
+    selectStage.setMaxWidth(320);
+    fishBook.setMaxWidth(320);
+    shop.setMaxWidth(320);
+    logOut.setMaxWidth(320);
+
+    addShortcut(KeyCode.G, selectStage);
+    addShortcut(KeyCode.F, fishBook);
+    addShortcut(KeyCode.E, shop);
+    addShortcut(KeyCode.O, logOut);
+
+    VBox content = new VBox(25, welcome, coins,
+            selectStage, fishBook, shop, logOut);
+    content.setAlignment(Pos.CENTER);
+    return content;
     }
-
     @Override
     public void onShow() {
         PlayerAccount player = context.getCurrentPlayer();
