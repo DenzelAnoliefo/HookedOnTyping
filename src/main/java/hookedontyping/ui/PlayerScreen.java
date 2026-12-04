@@ -29,8 +29,7 @@ public class PlayerScreen extends BaseScreen {
     Button startGame = UiKit.primaryButton("Start New Game", 'S');
     startGame.setOnAction(e -> {
     	int level = context.getCurrentPlayer(). getSavedProgress().resumeFromLastLevel();
-    String stageName = StageCatalog.getStage(level).getName();
-    screens.show(new PlaceholderScreen(screens, "Gameplay: " + stageName, "W10", "Denzel"));
+    screens.show(new GameplayScreen(screens, StageCatalog.getStage(level)));
 });
 startGame.setMaxWidth(320);
 addShortcut(KeyCode.S, startGame);
