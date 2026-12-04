@@ -64,6 +64,10 @@ public class ParentTeacherControlsScreen extends BaseScreen {
     /**
      * Builds the player list on the left and the buttons on the right.
      *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me connect
+     * the buttons and keyboard shortcuts to their actions.</p>
+     *
      * @return the content
      */
     @Override
@@ -126,8 +130,8 @@ public class ParentTeacherControlsScreen extends BaseScreen {
     }
 
     /**
-     * Fills the player list every time the screen appears, so a new account
-     * or reset statistics show straight away.
+     * Refreshes the player list whenever the screen opens, so new accounts
+     * and reset stats show up right away.
      */
     @Override
     public void onShow() {
@@ -154,7 +158,7 @@ public class ParentTeacherControlsScreen extends BaseScreen {
     }
 
     /**
-     * Gives the player picked in the list, or shows a message if there is none.
+     * Returns whoever is picked in the list. If nobody is, it shows a message.
      *
      * @return the picked player, or null
      */
@@ -183,7 +187,10 @@ public class ParentTeacherControlsScreen extends BaseScreen {
         }
     }
 
-    /** Asks, then clears the picked player's typing statistics (W13a, W13b). */
+    /**
+     * Asks the parent to confirm, then wipes the picked player's typing
+     * stats. Their stages and high scores stay the same (W13a, W13b).
+     */
     private void resetStatistics() {
         PlayerAccount account = pickedPlayer();
         if (account == null) {

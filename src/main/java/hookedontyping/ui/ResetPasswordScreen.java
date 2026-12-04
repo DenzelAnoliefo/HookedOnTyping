@@ -118,7 +118,8 @@ public class ResetPasswordScreen extends BaseScreen {
     }
 
     /**
-     * Puts the keyboard focus where the parent starts typing or picking.
+     * Puts the cursor where the parent needs to start: the player list on
+     * step 1, or the password box on step 2.
      */
     @Override
     public void onShow() {
@@ -130,8 +131,9 @@ public class ResetPasswordScreen extends BaseScreen {
     }
 
     /**
-     * Back or Esc on step 2 returns to step 1 if there was one; otherwise
-     * it leaves. Leaving Forgot Password locks the parental controls.
+     * Back or Esc on step 2 goes back to step 1 if there is one. Otherwise
+     * it leaves the screen, and leaving Forgot Password locks the parental
+     * controls again.
      *
      * @param screens the screen manager
      */
@@ -244,6 +246,11 @@ public class ResetPasswordScreen extends BaseScreen {
     /**
      * Shows step 2 for one player, with empty boxes.
      *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me with the
+     * two-step workflow, moving between picking a player and typing the new
+     * password.</p>
+     *
      * @param account the player whose password is being reset
      */
     private void showStepTwo(PlayerAccount account) {
@@ -266,8 +273,13 @@ public class ResetPasswordScreen extends BaseScreen {
     }
 
     /**
-     * Checks both boxes, then changes and saves the password. Every problem
-     * is shown under its own box (W7a). Success shows a pop-up (W7b).
+     * Checks both boxes, then saves the new password. If something's wrong,
+     * the message shows up under the box it's about (W7a). If it works, a
+     * pop-up says so (W7b).
+     *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me with the
+     * password validation in this method.</p>
      */
     private void save() {
         String password = passwordField.getText();

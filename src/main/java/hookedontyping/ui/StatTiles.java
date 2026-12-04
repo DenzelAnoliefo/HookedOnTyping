@@ -42,6 +42,10 @@ public final class StatTiles extends GridPane {
 
     /**
      * Makes the tiles, all showing "N/A" until showFor() is called.
+     *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me create
+     * the statistic tiles.</p>
      */
     public StatTiles() {
         getStyleClass().add("stat-tiles");
@@ -57,7 +61,12 @@ public final class StatTiles extends GridPane {
     }
 
     /**
-     * Shows one player's statistics.
+     * Fills in the tiles for one player. Call it again whenever their stats
+     * change.
+     *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me write the
+     * code that updates the statistic tiles.</p>
      *
      * @param account the player, or null to show "N/A" everywhere
      */
@@ -108,7 +117,7 @@ public final class StatTiles extends GridPane {
         }
 
         /**
-         * Changes the value, and what a screen reader says for the tile.
+         * Sets the number on the tile, and what a screen reader reads out.
          *
          * @param text the new value
          */
