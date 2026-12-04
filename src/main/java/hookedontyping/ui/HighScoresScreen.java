@@ -33,7 +33,7 @@ public class HighScoresScreen extends BaseScreen {
     static final String FOOTER =
             "Esc = Back   |   Tab or arrow keys = move   |   Enter = select   |   underlined letter = shortcut";
 
-    /** One table row: the rank and the high score entry. */
+    /** One row in the table: a rank and the score that goes with it. */
     private record Row(int rank, LeaderboardEntry entry) {
     }
 
@@ -82,8 +82,7 @@ public class HighScoresScreen extends BaseScreen {
     }
 
     /**
-     * Reads the scores again every time the screen appears, so a score made
-     * since last time is shown.
+     * Reloads the scores each time the screen opens, so new scores show up.
      */
     @Override
     public void onShow() {

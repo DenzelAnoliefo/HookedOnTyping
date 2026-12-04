@@ -110,8 +110,8 @@ public class PlayerProgressScreen extends BaseScreen {
     }
 
     /**
-     * Fills the dropdown every time the screen appears and shows the
-     * picked player.
+     * Refills the dropdown each time the screen opens and shows the picked
+     * player.
      */
     @Override
     public void onShow() {
@@ -139,7 +139,13 @@ public class PlayerProgressScreen extends BaseScreen {
     }
 
     /**
-     * Shows one player's stage, stats and stage progress.
+     * Fills in the screen for one player: their current stage, the stat
+     * tiles and the stage table. If the player can't be loaded, it shows
+     * the error instead.
+     *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me with
+     * loading the player's information and updating the progress display.</p>
      *
      * @param account the player
      */

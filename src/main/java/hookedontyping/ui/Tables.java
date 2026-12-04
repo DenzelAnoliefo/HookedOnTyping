@@ -28,8 +28,12 @@ public final class Tables {
     }
 
     /**
-     * Makes an empty table. The columns fill its width, and it is only as
-     * tall as its rows (up to maxRows), like the W6 wireframe.
+     * Makes an empty table. The columns stretch to fill the width, and the
+     * table grows with its rows up to maxRows, like the W6 wireframe.
+     *
+     * <p>AID Statement: Artificial Intelligence Tool: Claude Opus 5.5
+     * (Anthropic), used December 2026; Execution: Claude helped me write this
+     * reusable table helper and the way it resizes to fit its rows.</p>
      *
      * @param <T>          the type of row
      * @param emptyMessage what to show when there are no rows
