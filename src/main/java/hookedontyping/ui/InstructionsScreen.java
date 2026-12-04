@@ -2,6 +2,8 @@ package hookedontyping.ui;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
@@ -26,6 +28,21 @@ public class InstructionsScreen extends BaseScreen {
     "Parents and teachers can use the Parent/Teacher area. Ready to play?"
 };
 
+    private final String[] imageFiles = {
+    null,                  
+    "stages.png",
+    "typing.png",
+    "lives.png",
+    "power-up.png",
+    "coins.png",
+    "shop.png",
+    "fish-book.png",
+    "stats.png",
+    "parent-controls.png"
+};
+
+private ImageView pageImage;
+
     private int page = 0;
     private Label pageText;
     private Button previous;
@@ -38,6 +55,15 @@ public class InstructionsScreen extends BaseScreen {
     @Override
     protected Node buildContent() {
         pageText = new Label();
+	pageText.setStyle("-fx-font-size: 28px; -fx-font-weight: bold;");
+	pageText.setWrapText(true);
+	pageText.setMaxWidth(900);
+	pageText.setAlignment(Pos.CENTER);
+	pageImage = new ImageView();
+	pageImage.setFitWidth(880);
+	pageImage.setFitHeight(420);
+	pageImage.setPreserveRatio(true);
+	pageImage.setSmooth(true);
 
         previous = UiKit.button("Previous", 'P');
         next = UiKit.button("Next", 'N');
@@ -62,7 +88,7 @@ public class InstructionsScreen extends BaseScreen {
         HBox buttons = new HBox(20, previous, next);
         buttons.setAlignment(Pos.CENTER);
 
-        VBox content = new VBox(30, pageText, buttons);
+        VBox content = new VBox(24, pageText, pageImage, buttons);
         content.setAlignment(Pos.CENTER);
 
         updatePage();
@@ -71,6 +97,16 @@ public class InstructionsScreen extends BaseScreen {
 
     private void updatePage() {
         pageText.setText(pages[page]);
+	String filename = imageFiles[page];
+	pageImage.setVisible(filename != null);
+	pageImage.setManaged(filename != null);
+
+	if (filename == null) {
+    	pageImage.setImage(null);
+	} else {
+    	String path = "/hookedontyping/ui/instructions/" + filename;
+    	pageImage.setImage(new 	Image(getClass().getResource(path).toExternalForm()));
+	}
         previous.setDisable(page == 0);
        String label = page == pages.length - 1 ? "Finish" : "Next";
 	next.setText(label);

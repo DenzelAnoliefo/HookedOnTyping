@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.GridPane;
 
 // AI use: Wenxi Yu used ChatGPT to draft this Player Screen.
 // Prompt summary: build player stats, navigation, and logout using the team's JavaFX code.
@@ -18,7 +19,7 @@ public class PlayerScreen extends BaseScreen {
 
     private final Label welcome = new Label();
     private final Label coins = new Label();
-    private final Label stats = new Label();
+    private final StatTiles stats = new StatTiles();
 
     public PlayerScreen(ScreenManager screens) {
         super(screens, "Player Screen", false);
@@ -60,8 +61,15 @@ addShortcut(KeyCode.S, startGame);
     addShortcut(KeyCode.I, instructions);
     addShortcut(KeyCode.O, logOut);
 
-    VBox content = new VBox(25, welcome, coins, stats,
-        startGame, selectStage, fishBook, shop, instructions, logOut);
+    GridPane buttons = new GridPane();
+    buttons.setHgap(20);
+    buttons.setVgap(16);
+    buttons.setAlignment(Pos.CENTER);
+    buttons.addRow(0, startGame, selectStage);
+    buttons.addRow(1, fishBook, shop);
+    buttons.addRow(2, instructions, logOut);
+
+VBox content = new VBox(20, welcome, coins, stats, buttons);
     content.setAlignment(Pos.CENTER);
     return content;
     }
@@ -71,9 +79,7 @@ addShortcut(KeyCode.S, startGame);
         if (player != null) {
             welcome.setText("Welcome, " + player.getUsername() + "!");
             coins.setText("Coins: " + player.getCoins());
-	    var typing = player.getTypingStatistics();
-	    stats.setText(typing.hasData() ? String.format("Typing: %.1f WPM  |       Accuracy: %.1f%%  |  Best score: %d", typing.getWPM(), typing.getAccuracy(), player.getHighestScore())
-        : "No typing stats yet. Play a stage to get started!");
+	    stats.showFor(player);
         }
     }
 
