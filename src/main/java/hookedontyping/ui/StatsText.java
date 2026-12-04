@@ -52,10 +52,11 @@ public final class StatsText {
      * @return text such as "45s", "12m 05s" or "2h 03m"
      */
     public static String timePlayed(double seconds) {
-        long total = Math.max(0, Math.round(seconds));
+        long total = Math.max(0, Math.round(seconds)); // never show a negative time
         long hours = total / 3600;
         long minutes = (total % 3600) / 60;
         long secs = total % 60;
+        // Only show the two biggest units, so it fits on a tile.
         if (hours > 0) {
             return String.format("%dh %02dm", hours, minutes);
         }

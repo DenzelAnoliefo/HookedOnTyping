@@ -39,13 +39,18 @@ public class ResetPasswordScreen extends BaseScreen {
     private static final String FILL_IN = "Please fill in this field.";
     private static final String NO_MATCH = "The passwords do not match.";
 
+    /** Changes the password, and gets locked again when Forgot Password ends. */
     private final ParentalControls controls;
+    /** True if we came from Forgot Password, false if from Parent/Teacher Controls. */
     private final boolean fromForgotPassword;
+    /** Where to go once the password is changed. */
     private final Runnable whenDone;
+    /** Holds whichever step is showing. */
     private final StackPane stepHolder = new StackPane();
 
     // step 1
     private final TableView<PlayerAccount> players = Tables.table("No player accounts yet.", 8);
+    /** Shown if Continue is pressed with nobody picked. */
     private final Label pickError = UiKit.fieldError();
     private final Button continueButton = UiKit.primaryButton("Continue >", 'C');
     private VBox stepOne;
@@ -59,6 +64,7 @@ public class ResetPasswordScreen extends BaseScreen {
     private final TextFlow stepTwoIntro = new TextFlow();
     private VBox stepTwo;
 
+    /** The player whose password is being reset. */
     private PlayerAccount player;
 
     /**

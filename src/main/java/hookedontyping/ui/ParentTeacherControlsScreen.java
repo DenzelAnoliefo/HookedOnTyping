@@ -35,9 +35,11 @@ import javafx.scene.layout.VBox;
  */
 public class ParentTeacherControlsScreen extends BaseScreen {
 
+    /** Does the actual resets, and gets locked again when we leave. */
     private final ParentalControls controls;
     private final TableView<PlayerAccount> players =
             Tables.table("No players yet. Press Create Account to add one.", 10);
+    /** Shown under the list if a button is pressed with nobody picked. */
     private final Label pickError = UiKit.fieldError();
 
     /**
@@ -77,6 +79,7 @@ public class ParentTeacherControlsScreen extends BaseScreen {
                 account -> StatsText.stageName(account.getSavedProgress().getHighestUnlockedLevel()));
         Tables.addColumn(players, "High score", account -> String.valueOf(account.getHighestScore()));
         players.setAccessibleText("Players");
+        // Picking someone clears the "choose a player" message.
         players.getSelectionModel().selectedItemProperty().addListener(
                 (obs, old, now) -> UiKit.showFieldError(pickError, null));
 
@@ -111,6 +114,7 @@ public class ParentTeacherControlsScreen extends BaseScreen {
         addShortcut(KeyCode.C, create);
         addShortcut(KeyCode.H, highScores);
 
+        // Player list on the left, buttons on the right (W13).
         Label playersLabel = new Label("Players");
         playersLabel.getStyleClass().add("section-label");
         VBox left = new VBox(8, playersLabel, players, pickError);
@@ -137,6 +141,7 @@ public class ParentTeacherControlsScreen extends BaseScreen {
     public void onShow() {
         PlayerAccount selected = players.getSelectionModel().getSelectedItem();
         players.getItems().setAll(context.getAccountManager().getAccounts());
+        // Keep the same player picked as before, or pick the first one.
         if (selected != null && players.getItems().contains(selected)) {
             players.getSelectionModel().select(selected);
         } else {
