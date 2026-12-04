@@ -83,6 +83,7 @@ public final class StatTiles extends GridPane {
         timePlayed.show(hasData ? StatsText.timePlayed(stats.getTotalPlayedSec()) : StatsText.NOT_AVAILABLE);
         wordsTyped.show(hasData ? String.valueOf(stats.getWordsTyped()) : StatsText.NOT_AVAILABLE);
 
+        // High score and highest level are progress, so they show even with no typing stats.
         if (account == null) {
             highScore.show(StatsText.NOT_AVAILABLE);
             highestLevel.show(StatsText.NOT_AVAILABLE);
@@ -98,6 +99,7 @@ public final class StatTiles extends GridPane {
     private static final class Tile extends VBox {
 
         private final Label value = new Label();
+        /** The tile's name, also used for the screen reader. */
         private final String title;
 
         /**

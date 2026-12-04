@@ -27,13 +27,17 @@ import javafx.util.StringConverter;
  */
 public class PlayerProgressScreen extends BaseScreen {
 
+    /** The player picked in Parent/Teacher Controls, shown first. */
     private final PlayerAccount firstPlayer;
     private final ComboBox<PlayerAccount> playerPicker = new ComboBox<>();
     private final Label currentStage = new Label();
     private final StatTiles tiles = new StatTiles();
     private final TableView<Stage> stages = Tables.table("No stages to show.", 9);
+    /** Only shown if the player's progress can't be loaded. */
     private final Label error = UiKit.fieldError();
+    /** Progress of the player on screen, used by the Status column. */
     private SavedProgress shownProgress;
+    /** The player on screen, used by the Best score column. */
     private PlayerAccount shownPlayer;
 
     /**
@@ -87,6 +91,7 @@ public class PlayerProgressScreen extends BaseScreen {
         HBox pickerRow = new HBox(10, pickerLabel, playerPicker);
         pickerRow.setAlignment(Pos.CENTER_LEFT);
 
+        // The Status and Best score columns read from whichever player is on screen.
         Tables.addColumn(stages, "Stage", Stage::getName);
         Tables.addColumn(stages, "Status",
                 stage -> shownProgress == null ? "" : StatsText.stageStatus(shownProgress, stage.getNumber()));
@@ -115,6 +120,7 @@ public class PlayerProgressScreen extends BaseScreen {
      */
     @Override
     public void onShow() {
+        // Keep whoever was being looked at; the first time, start with firstPlayer.
         PlayerAccount picked = playerPicker.getValue() != null ? playerPicker.getValue() : firstPlayer;
         playerPicker.getItems().setAll(context.getAccountManager().getAccounts());
         playerPicker.setValue(picked);
@@ -155,6 +161,7 @@ public class PlayerProgressScreen extends BaseScreen {
         try {
             shownProgress = context.getParentalControls().viewWpmProgress(account);
         } catch (IllegalStateException | IllegalArgumentException e) {
+            // Locked controls or a bad account: clear the screen and say why.
             shownProgress = null;
             shownPlayer = null;
             stages.getItems().clear();
@@ -165,6 +172,6 @@ public class PlayerProgressScreen extends BaseScreen {
         shownPlayer = account;
         currentStage.setText("Current stage: " + StatsText.stageName(shownProgress.getCurrentLevel()));
         stages.getItems().setAll(StageCatalog.getStages());
-        stages.refresh();
+        stages.refresh(); // redraw so Status and Best score match the new player
     }
 }

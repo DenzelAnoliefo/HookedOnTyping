@@ -33,12 +33,19 @@ public class HighScoresScreen extends BaseScreen {
     static final String FOOTER =
             "Esc = Back   |   Tab or arrow keys = move   |   Enter = select   |   underlined letter = shortcut";
 
-    /** One row in the table: a rank and the score that goes with it. */
+    /**
+     * One row in the table: a rank and the score that goes with it.
+     *
+     * @param rank  the place on the board, starting at 1
+     * @param entry the player, stage and score for that place
+     */
     private record Row(int rank, LeaderboardEntry entry) {
     }
 
     private final TableView<Row> table = Tables.table(NO_PLAYER_SCORES, TOP_COUNT);
+    /** Only shown while the board has nothing but the starting scores. */
     private final Label note = new Label(NO_PLAYER_SCORES);
+    /** Only shown if the scores can't be loaded. */
     private final Label error = UiKit.fieldError();
 
     /**
@@ -65,6 +72,7 @@ public class HighScoresScreen extends BaseScreen {
 
         note.getStyleClass().add("info-note");
         note.setMaxWidth(Double.MAX_VALUE);
+        // When the note is hidden it also stops taking up space.
         note.managedProperty().bind(note.visibleProperty());
 
         Tables.addColumn(table, "Rank", row -> "#" + row.rank()).setMaxWidth(90);
@@ -90,10 +98,12 @@ public class HighScoresScreen extends BaseScreen {
         try {
             top = context.getAccountManager().getLeaderboard().getTopEntries(TOP_COUNT);
         } catch (RuntimeException problem) {
+            // Don't crash; show a message and let Back still work.
             showLoadError();
             return;
         }
 
+        // Number the rows and check whether any real player has made the board.
         List<Row> rows = new ArrayList<>();
         boolean onlyBuiltIn = true;
         for (int i = 0; i < top.size(); i++) {

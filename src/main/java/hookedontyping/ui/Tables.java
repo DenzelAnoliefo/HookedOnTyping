@@ -45,11 +45,13 @@ public final class Tables {
         table.getStyleClass().add("data-table");
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label(emptyMessage));
-        table.setFixedCellSize(ROW_HEIGHT);
+        table.setFixedCellSize(ROW_HEIGHT); // every row the same height, so the maths below works
 
         Runnable resize = () -> {
+            // At least 3 rows tall so the empty message fits, at most maxRows before it scrolls.
             int shown = Math.max(3, Math.min(maxRows, table.getItems().size()));
             double height = shown * ROW_HEIGHT + HEADING_HEIGHT;
+            // Set min, pref and max so the layout can't stretch or squash it.
             table.setMinHeight(height);
             table.setPrefHeight(height);
             table.setMaxHeight(height);
