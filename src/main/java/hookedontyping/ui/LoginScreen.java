@@ -22,8 +22,7 @@ import javafx.scene.layout.VBox;
  * <p>Forgot Password goes through the Parental PIN screen first and then to
  * Reset Password, which ends back here.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

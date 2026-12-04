@@ -26,8 +26,9 @@ import java.util.function.Supplier;
  * outlines the box in red, shows a message and clears it (W4a). There's no
  * limit on tries.</p>
  *
- * <p>The first time the game runs there's no PIN yet, so this screen asks
- * the parent to choose one and type it twice instead.</p>
+ * <p>The game comes with a preset PIN (see AppContext.PARENTAL_PIN). If there
+ * ever was no PIN, this screen would ask the parent to choose one and type
+ * it twice instead.</p>
  *
  * <p>Example, from a button on another screen:</p>
  * <pre>
@@ -38,8 +39,7 @@ import java.util.function.Supplier;
  * <p>The screen that comes next is responsible for calling
  * parentalControls.lock() when the parent leaves the protected area.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */

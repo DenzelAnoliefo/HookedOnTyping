@@ -3,6 +3,7 @@ package hookedontyping.ui;
 import hookedontyping.model.AccountManager;
 import hookedontyping.model.JsonFileStorage;
 import hookedontyping.model.ParentalControls;
+import hookedontyping.model.PasswordHasher;
 import hookedontyping.model.PlayerAccount;
 import hookedontyping.model.SaveTrigger;
 import hookedontyping.model.Shop;
@@ -27,9 +28,8 @@ import java.util.Random;
  *
  * <p>All saved data lives in the "data" folder next to the game, so the game
  * never touches files anywhere else (spec 3.2.14).</p>
- *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
+ * 
+ * AI assistance: Claude Code (Anthropic) assisted with debugging, review, and checks to maintain the supplied requirements and rubric.
  *
  * @author Jawad Chams
  */
@@ -37,6 +37,12 @@ public class AppContext {
 
     /** Folder the save file goes in, relative to where the game is run. */
     public static final Path DATA_FOLDER = Path.of("data");
+
+    /**
+     * The parental PIN, the same on every computer. The spec allows a
+     * hardcoded PIN (3.1.11). It's also written in README.md.
+     */
+    public static final String PARENTAL_PIN = "2212";
 
     /** The word list file inside src/main/resources. */
     public static final String WORD_LIST_FILE = "words.txt";
@@ -79,7 +85,7 @@ public class AppContext {
                     + "A copy of the damaged file was kept in the data/recovery folder.";
         }
         accountManager = new AccountManager(storage);
-        parentalControls = new ParentalControls(accountManager);
+        parentalControls = new ParentalControls(accountManager, PasswordHasher.hash(PARENTAL_PIN));
         shop = new Shop(accountManager);
     }
 

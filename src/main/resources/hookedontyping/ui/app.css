@@ -5,7 +5,9 @@
  * Colours were picked for strong contrast and so nothing depends on red vs
  * green alone (spec 3.2.18). Errors also start with "!".
  *
- * AI use: first drafted with Claude (Anthropic) from our wireframes.
+ * AI use: Claude Code (Anthropic) was used to generate the first draft of
+ * this file. It was then reviewed, tested and edited by the team, who also
+ * added their own changes.
  * Author: Jawad Chams
  */
 
@@ -319,6 +321,12 @@
 .game-dialog .button {
     -fx-text-fill: -navy;
     -fx-padding: 8 18 8 18;
+}
+
+/* The focus outline is 1.5px thicker, so the padding is 1.5px smaller.
+   Otherwise the button text gets cut off ("Can..."). */
+.game-dialog .button:focused {
+    -fx-padding: 6.5 16.5 6.5 16.5;
 }
 
 .game-dialog .button.primary {
