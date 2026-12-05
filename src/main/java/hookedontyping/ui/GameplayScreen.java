@@ -8,6 +8,7 @@ import hookedontyping.model.PlayerAccount;
 import hookedontyping.model.PowerUpType;
 import hookedontyping.model.SaveTrigger;
 import hookedontyping.model.Stage;
+import hookedontyping.model.StageProgress;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -264,17 +265,20 @@ public class GameplayScreen extends BaseScreen {
         }
     }
 
-    /** Shows Stage Results and saves the stage (W11). */
+    /**
+     * Saves the stage, then shows Stage Results (W11). Saving goes first so
+     * Results knows if the next stage got unlocked.
+     */
     private void finishStage() {
         boolean cleared = game.getState() == GameState.COMPLETE;
-        screens.replace(new StageResultsScreen(screens, game));
         saveStage(cleared ? SaveTrigger.LEVEL_COMPLETE : SaveTrigger.LEVEL_FAILED);
+        screens.replace(new StageResultsScreen(screens, game));
     }
 
     /**
      * Saves what the stage earned, in this order: the score (only if it
-     * counts), typing stats, coins, caught fish, then the next stage if it
-     * was cleared. Shows "Progress saved", or a pop-up if the save failed (W11d).
+     * counts), typing stats, coins, caught fish, then what got unlocked.
+     * StageProgress only opens the next pond once the pond target is reached. Shows "Progress saved", or a pop-up if the save failed (W11d).
      *
      * <p>Claude Code helped us get the save steps in the right order and
      * skip the score when the stage was quit.</p>
@@ -293,10 +297,7 @@ public class GameplayScreen extends BaseScreen {
         for (Fish fish : game.getCaughtFish()) {
             player.getCollectionBook().recordCatch(fish);
         }
-        if (game.getState() == GameState.COMPLETE) {
-            player.getSavedProgress().recordLevelCompletion(number);
-            player.getSavedProgress().unlockLevel(number + 1);
-        }
+        StageProgress.recordResult(player, stage, game.getState() == GameState.COMPLETE);
         if (accounts.saveProgress(player, trigger)) {
             screens.showSavedMessage();
         } else {
