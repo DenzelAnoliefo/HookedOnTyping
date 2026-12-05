@@ -4,6 +4,7 @@ import hookedontyping.model.Game;
 import hookedontyping.model.GameState;
 import hookedontyping.model.Stage;
 import hookedontyping.model.StageCatalog;
+import hookedontyping.model.StageProgress;
 import hookedontyping.model.TypingStatistics;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -19,8 +20,8 @@ import javafx.scene.layout.VBox;
  * what to do next. GameplayScreen does the saving, so this screen only
  * shows the results.
  *
- * <p>Shortcuts: R = Retry, N = Next Stage (only after clearing a stage that
- * isn't the last one), P = Player Screen.</p>
+ * <p>Shortcuts: R = Retry, N = Next Stage (only after clearing a stage when
+ * the next one is unlocked), P = Player Screen.</p>
  *
  * <p>Written with help from Claude Code.</p>
  *
@@ -99,13 +100,20 @@ public class StageResultsScreen extends BaseScreen {
         HBox buttons = new HBox(16, retry, home);
         defaultButton = cleared ? home : retry;
 
-        if (cleared && !lastStage) {
+        boolean nextUnlocked = !lastStage && context.getCurrentPlayer()
+                .getSavedProgress().isUnlocked(stage.getNumber() + 1);
+        if (cleared && nextUnlocked) {
             Button next = UiKit.button("Next Stage", 'N');
             next.setOnAction(e -> screens.replace(
                     new GameplayScreen(screens, StageCatalog.getStage(stage.getNumber() + 1))));
             addShortcut(KeyCode.N, next);
             buttons.getChildren().add(1, next);
             defaultButton = next;
+        } else if (cleared && !lastStage) {
+            Stage nextStage = StageCatalog.getStage(stage.getNumber() + 1);
+            Label hint = new Label(StageProgress.lockedReason(context.getCurrentPlayer(), nextStage));
+            hint.getStyleClass().add("muted");
+            box.getChildren().add(hint);
         }
         defaultButton.getStyleClass().add("primary");
         buttons.setAlignment(Pos.CENTER);
