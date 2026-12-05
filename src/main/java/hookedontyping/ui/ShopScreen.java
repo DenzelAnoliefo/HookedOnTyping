@@ -11,6 +11,10 @@ import javafx.scene.layout.VBox;
 // AI use: Wenxi Yu used ChatGPT to draft this Shop screen.
 // Prompt summary: display equipment prices and handle purchase, errors, and saving.
 
+/**
+  * Display balance of coins, the levels and upgrade prices of fishing rods
+  * and fishing bait, and then allow players to purchase upgrades.
+  */
 public class ShopScreen extends BaseScreen {
 
     private final Label coins = new Label();
@@ -19,10 +23,19 @@ public class ShopScreen extends BaseScreen {
     private Button rodButton;
     private Button baitButton;
 
+/**
+  * Construct ShopScreen
+  * @param screens Used for switching between game pages.
+  */
     public ShopScreen(ScreenManager screens) {
         super(screens, "Fishing Equipment Shop", true);
     }
 
+/**
+   * Create the layout for the coins, equipment information and upgrade
+   * buttons in the store
+   * @return The content of the shop layout
+   */
     @Override
     protected Node buildContent() {
         rodButton = UiKit.button("Upgrade Rod", 'R');
@@ -42,6 +55,10 @@ public class ShopScreen extends BaseScreen {
         return content;
     }
 
+/**
+   * Refresh the coins, level of equipment, price of upgrade when
+   * displaying the shop page and update the buttons.
+   */
     @Override
     public void onShow() {
         PlayerAccount player = context.getCurrentPlayer();
@@ -64,6 +81,11 @@ public class ShopScreen extends BaseScreen {
         baitButton.setDisable(baitLevel == 3);
     }
 
+/**
+   * Confirm and attempt to purchase the upgrades for the selected
+   * equipment, and then display the purchase result.
+   * @param rod true: rod; false: bait
+   */
     private void buy(boolean rod) {
         PlayerAccount player = context.getCurrentPlayer();
         if (player == null) {
