@@ -14,16 +14,29 @@ import javafx.scene.layout.VBox;
 // AI use: Wenxi Yu used ChatGPT to draft this Fish Collection Book screen.
 // Prompt summary: show discovered fish from player data and hide undiscovered fish.
 
+/**
+   * Show which fish the player has discovered, and display "???" for the
+   * undiscovered fish, then fish can be filtered by rarity.
+   */
 public class FishCollectionBookScreen extends BaseScreen {
 
     private final Label discovered = new Label();
     private final GridPane fishGrid = new GridPane();
     private final ComboBox<String> rarityFilter = new ComboBox<>();
 
+/**
+   * Construct the page of FishCollectionBookScreen
+   * @param screens Used for switching between game pages.
+   */
     public FishCollectionBookScreen(ScreenManager screens) {
         super(screens, "Fish Collection Book", true);
     }
 
+/**
+   * Create the rarity filter box, the layout of the discovered quantity and the
+   * fish cards
+   * @return The content of the page
+   */
     @Override
     protected Node buildContent() {
         fishGrid.setHgap(20);
@@ -38,6 +51,11 @@ public class FishCollectionBookScreen extends BaseScreen {
         return content;
     }
 
+/**
+   * Read the current player's FishCollectionBook data, update the
+   * discovery count, and relayout the fish cards according to the selected
+   * rarity.
+   */
     @Override
     public void onShow() {
         PlayerAccount player = context.getCurrentPlayer();
@@ -57,11 +75,7 @@ public class FishCollectionBookScreen extends BaseScreen {
 	    if (!"All".equals(rarityFilter.getValue()) && !fish.getRarity().name().equals(rarityFilter.getValue())) {
         continue;
     }
-            CollectionEntry entry = player.getCollectionBook().getEntries()
-                    .stream()
-                    .filter(item -> item.getSpecies() == fish)
-                    .findFirst()
-                    .orElse(null);
+        CollectionEntry entry = player.getCollectionBook().getEntries() .stream(). filter(item -> item.getSpecies() == fish). findFirst(). orElse(null);
 
             Button card = UiKit.button(entry == null ? "???" : fish.getName(), (char) 0);
             card.setPrefWidth(200);
@@ -69,6 +83,23 @@ public class FishCollectionBookScreen extends BaseScreen {
             if (entry == null) {
                 card.setDisable(true);
             } else {
+		String color = switch (fish.getRarity()) {
+                    case COMMON -> "#9a4310";
+                    case UNCOMMON -> "#116d83";
+                    case RARE -> "#a81854";
+                    case LEGENDARY -> "#775400";
+		};
+
+		Label name = new Label(fish.getName());
+		name.setStyle("-fx-text-fill: " + color + "; -fx-font-weight: bold;");
+
+		Label rarity = new Label(fish.getRarity().name());
+		rarity.setStyle("-fx-text-fill: #32445f; -fx-font-size: 14px;");
+
+		VBox cardContent = new VBox(2, name, rarity);
+		cardContent.setAlignment(Pos.CENTER);
+		card.setGraphic(cardContent);
+		card.setAccessibleText(fish.getName() + ", " + fish.getRarity().name());
                 card.setOnAction(e -> Dialogs.info(screens.getWindow(),
                         fish.getName(),
                         "Rarity: " + entry.getRarity()
