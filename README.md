@@ -39,7 +39,7 @@ Maven downloads the libraries automatically on the first build, which requires i
    mvn clean package
    ```
 
-   Wait for `BUILD SUCCESS`. Compiled classes and resources are in `target/classes`.
+   Wait for `BUILD SUCCESS`. Compiled classes and resources are in `target/classes`, and the runnable game is `target/HookedOnTyping.jar`.
 
 ## Run the game with Maven
 
@@ -49,29 +49,33 @@ From the project folder:
 mvn javafx:run
 ```
 
-## Run the compiled game on Windows
+## Run the compiled game (jar)
 
-The current build does not produce a standalone executable JAR. Use the compiled classes with their runtime libraries instead.
+`HookedOnTyping.jar` is the already-built game. It contains JavaFX and Gson, so it only needs Java 23 or newer (Maven is not needed).
 
-After building on Windows, copy the runtime libraries into the output folder:
+1. Put `HookedOnTyping.jar` in a writable folder, for example `C:\Games\HookedOnTyping`. The game saves into a `data` folder next to where you run it.
+2. Open PowerShell in that folder and run:
 
-```powershell
-mvn dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/lib
-```
+   ```powershell
+   java -jar HookedOnTyping.jar
+   ```
 
-From the project folder, launch the compiled game without recompiling:
+If you built the game yourself (step 6 above), the jar is at `target\HookedOnTyping.jar`, so from the project folder run `java -jar target\HookedOnTyping.jar`.
 
-```powershell
-java -cp "target/classes;target/lib/*" hookedontyping.ui.Launcher
-```
-
-For a compiled Windows delivery, include both `target/classes` and `target/lib`, preserving those paths. The recipient needs the JDK but does not need Maven to use this launch command when both folders are supplied. Prepare these libraries on Windows: JavaFX includes platform-specific files, so libraries copied on a Mac are not a substitute for a Windows runtime package.
+The submitted jar was built with `mvn clean package -Pall-platforms`, which adds the JavaFX files for Windows, Apple Silicon Macs and Linux. A plain `mvn clean package` builds a jar for the computer it was built on.
 
 ## Accounts and parental PIN
 
 The parental PIN is **2212**. It is required for **Create Account**, **Forgot Password**, and **Parent/Teacher Controls**. It is the same on every computer and cannot be changed in the game.
 
-On a fresh installation, choose **Create Account**, enter the PIN, and create a username and password. Then log in with that account. For a local test, you can create username `DemoPlayer` with password `Fishing123`; these are suggested credentials, not a preinstalled account. The default password rule requires at least four characters without spaces.
+The example save (see **Saved data** below) has two ready-made players:
+
+| Username | Password | What they have |
+|----------|----------|----------------|
+| `FishFan` | `Fishing123` | Cleared all of Sunny Shore (stages 1 to 3), so Lily Marsh stage 4 is unlocked. Has typing statistics, coins, a level 2 rod and 4 fish species in the Fish Collection Book. |
+| `LilyPad` | `Lily2212` | Cleared stage 1 only, with a few statistics and 2 fish species. |
+
+To make your own player, choose **Create Account**, enter the PIN, and create a username and password. Then log in with that account. The default password rule requires at least four characters without spaces.
 
 Open **Parent/Teacher Controls** from the Main Menu and enter **2212** to view player progress and statistics and reset statistics or high scores. These controls are part of the same application; no separate installation is needed. Use **Forgot Password** to reset a player's password after entering the PIN.
 
@@ -91,7 +95,16 @@ Run the game from the project folder so saved data stays in its `data` subfolder
 
 To start fresh, close the game and move the entire `data` folder somewhere safe before restarting. This removes all existing accounts and progress from the active game, so keep the moved folder if you want to restore them later.
 
-This checkout does not include a prepared example save. A sample player save with statistics and its actual login details still needs to be included in the final delivery. Creating `DemoPlayer` manually does not replace that submission requirement.
+### Example save
+
+`example-data/game-data.json` is an example save with the two players listed under **Accounts and parental PIN**, their statistics and the High Scores table. To use it, close the game, then in PowerShell, from the folder you run the game in:
+
+```powershell
+New-Item -ItemType Directory -Force data
+Copy-Item example-data\game-data.json data\game-data.json
+```
+
+This replaces any save already in `data`, so move your own `data` folder somewhere safe first if you want to keep it. If you run the jar from a different folder, copy the `example-data` folder there first.
 
 ## Tests and Javadoc
 
@@ -116,7 +129,7 @@ The output is normally in `target/reports/apidocs` (some plugin versions use `ta
 - **Java or Maven is not recognised:** check `JAVA_HOME` and `Path`, then open a new terminal.
 - **Java release 23 is not supported:** use `mvn -version` to check which JDK Maven is using.
 - **Libraries cannot download:** check your internet connection and rerun the build.
-- **JavaFX or class-loading errors:** use the full classpath command above and Windows runtime libraries for a Windows machine.
+- **JavaFX errors when running the jar:** use the submitted `HookedOnTyping.jar`, or build it on the same computer you run it on, or use `mvn javafx:run`.
 - **Saving fails:** run from a writable extracted project folder, not inside the ZIP or a protected system folder.
 
 ## Where things are

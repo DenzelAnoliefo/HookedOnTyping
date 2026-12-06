@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "accounts": [
+    {
+      "username": "FishFan",
+      "coins": 38,
+      "equipment": {
+        "rodLevel": 2,
+        "baitLevel": 1
+      },
+      "passwordHash": "4e9e516dee524527590ee614389397cd9bed6993999b0e365007d258c767d2ec",
+      "settings": {
+        "soundEnabled": true,
+        "musicEnabled": true
+      },
+      "savedProgress": {
+        "currentLevel": 3,
+        "lastPlayedLevel": 3,
+        "completedLevels": [
+          1,
+          2,
+          3
+        ],
+        "unlockedLevels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "typingStatistics": {
+        "correctChars": 860,
+        "errors": 62,
+        "wordsTyped": 134,
+        "typingTimeSec": 315.34999999999997,
+        "totalPlayedSec": 371.0,
+        "peakWpm": 39.89769820971867
+      },
+      "collectionBook": {
+        "entries": [
+          {
+            "species": "MINNOW",
+            "catchCount": 3,
+            "largestSize": 7.6
+          },
+          {
+            "species": "BLUEGILL",
+            "catchCount": 2,
+            "largestSize": 17.1
+          },
+          {
+            "species": "PERCH",
+            "catchCount": 2,
+            "largestSize": 21.9
+          },
+          {
+            "species": "BASS",
+            "catchCount": 1,
+            "largestSize": 37.7
+          }
+        ]
+      },
+      "levelHighScores": [
+        {
+          "levelNumber": 1,
+          "score": 220
+        },
+        {
+          "levelNumber": 2,
+          "score": 240
+        },
+        {
+          "levelNumber": 3,
+          "score": 200
+        }
+      ]
+    },
+    {
+      "username": "LilyPad",
+      "coins": 15,
+      "equipment": {
+        "rodLevel": 1,
+        "baitLevel": 1
+      },
+      "passwordHash": "f86523108bd8e774cc8a628d22f54123002175f17d3f64542494569eb11fba10",
+      "settings": {
+        "soundEnabled": true,
+        "musicEnabled": true
+      },
+      "savedProgress": {
+        "currentLevel": 1,
+        "lastPlayedLevel": 1,
+        "completedLevels": [
+          1
+        ],
+        "unlockedLevels": [
+          1,
+          2
+        ]
+      },
+      "typingStatistics": {
+        "correctChars": 160,
+        "errors": 18,
+        "wordsTyped": 25,
+        "typingTimeSec": 76.5,
+        "totalPlayedSec": 90.0,
+        "peakWpm": 25.098039215686278
+      },
+      "collectionBook": {
+        "entries": [
+          {
+            "species": "MINNOW",
+            "catchCount": 1,
+            "largestSize": 4.7
+          },
+          {
+            "species": "BLUEGILL",
+            "catchCount": 1,
+            "largestSize": 22.9
+          }
+        ]
+      },
+      "levelHighScores": [
+        {
+          "levelNumber": 1,
+          "score": 150
+        }
+      ]
+    }
+  ],
+  "parentalControls": {
+    "pinHash": null,
+    "passwordComplexity": "^\\S{4,}$"
+  },
+  "leaderboard": [
+    {
+      "username": "OldSalt",
+      "levelNumber": 0,
+      "score": 180,
+      "builtIn": true
+    },
+    {
+      "username": "LuckyLure",
+      "levelNumber": 0,
+      "score": 160,
+      "builtIn": true
+    },
+    {
+      "username": "Bobber",
+      "levelNumber": 0,
+      "score": 140,
+      "builtIn": true
+    },
+    {
+      "username": "ReelRita",
+      "levelNumber": 0,
+      "score": 120,
+      "builtIn": true
+    },
+    {
+      "username": "TinyTuna",
+      "levelNumber": 0,
+      "score": 100,
+      "builtIn": true
+    },
+    {
+      "username": "FishFan",
+      "levelNumber": 2,
+      "score": 240,
+      "builtIn": false
+    },
+    {
+      "username": "LilyPad",
+      "levelNumber": 1,
+      "score": 150,
+      "builtIn": false
+    }
+  ]
+}
