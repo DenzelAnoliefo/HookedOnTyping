@@ -133,19 +133,6 @@ public class ScreenManager {
     }
 
     /**
-     * Opens a screen that isn't built yet, so the button still does
-     * something visible (spec 3.2.15). Delete these calls as real screens
-     * get finished.
-     *
-     * @param title     the screen's name
-     * @param wireframe which wireframe it comes from, for example "W3"
-     * @param owner     who is building it
-     */
-    public void showPlaceholder(String title, String wireframe, String owner) {
-        show(new PlaceholderScreen(this, title, wireframe, owner));
-    }
-
-    /**
      * Shows "Progress saved" in the bottom right corner for a couple of
      * seconds. Only call this after a save actually returned true.
      */

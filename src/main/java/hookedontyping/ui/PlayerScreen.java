@@ -17,6 +17,8 @@ import javafx.scene.layout.GridPane;
 
 /**
   * Display player data interface: Player name, coins, stats, start and log out
+  *
+  * @author Wenxi Yu
   */
 public class PlayerScreen extends BaseScreen {
 
@@ -39,10 +41,9 @@ public class PlayerScreen extends BaseScreen {
     @Override
     protected Node buildContent() {
     Button startGame = UiKit.primaryButton("Start New Game", 'S');
-    startGame.setOnAction(e -> {
-    int level = context.getCurrentPlayer(). getSavedProgress().resumeFromLastLevel();
-    screens.show(new GameplayScreen(screens, StageCatalog.getStage(level)));
-    });
+    // Start New Game always opens Sunny Shore stage 1 (FR25); Select Stage is for continuing.
+    // AI use: Claude Code (Anthropic) changed this line from resuming the last played stage.
+    startGame.setOnAction(e -> screens.show(new GameplayScreen(screens, StageCatalog.getStage(1))));
 startGame.setMaxWidth(320);
 addShortcut(KeyCode.S, startGame);
     Button selectStage = UiKit.button("Select Stage", 'G');

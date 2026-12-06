@@ -14,6 +14,8 @@ import javafx.scene.layout.VBox;
 /**
   * Display balance of coins, the levels and upgrade prices of fishing rods
   * and fishing bait, and then allow players to purchase upgrades.
+  *
+  * @author Wenxi Yu
   */
 public class ShopScreen extends BaseScreen {
 

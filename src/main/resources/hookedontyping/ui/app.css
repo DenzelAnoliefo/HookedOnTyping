@@ -350,11 +350,6 @@
     -fx-text-fill: -muted;
 }
 
-.placeholder-heading {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-}
-
 /* ---------- Juvan's screens: High Scores, Parent/Teacher Controls,
    Player Progress/Statistics, Reset Password, stat tiles ---------- */
 

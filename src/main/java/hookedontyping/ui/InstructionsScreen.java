@@ -18,6 +18,8 @@ import javafx.scene.layout.VBox;
    * This is the game instructions page, which provides a step-by-step
    * introduction to the game content. Players can turn pages using the
    * "Previous" / "Next" buttons.
+   *
+   * @author Wenxi Yu
    */
 public class InstructionsScreen extends BaseScreen {
 

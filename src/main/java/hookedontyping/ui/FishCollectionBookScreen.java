@@ -17,6 +17,8 @@ import javafx.scene.layout.VBox;
 /**
    * Show which fish the player has discovered, and display "???" for the
    * undiscovered fish, then fish can be filtered by rarity.
+   *
+   * @author Wenxi Yu
    */
 public class FishCollectionBookScreen extends BaseScreen {
 
