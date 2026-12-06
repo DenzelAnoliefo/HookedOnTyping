@@ -26,8 +26,7 @@ import javafx.scene.shape.Rectangle;
  * I = Instructions, P = Parent/Teacher Controls, X = Exit.</p>
  *
  * <p>Create Account, Forgot Password and Parent/Teacher Controls all go
- * through the Enter Parental PIN screen first (W4). Screens that aren't
- * built yet open a placeholder.</p>
+ * through the Enter Parental PIN screen first (W4).</p>
  *
  * <p>The fishing scene is drawn with JavaFX shapes for now and can be
  * swapped for sprites later. Its animation stops when the Main Menu is
