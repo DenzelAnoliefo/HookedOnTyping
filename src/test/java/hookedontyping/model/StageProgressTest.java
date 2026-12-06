@@ -9,10 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for the stage unlock rules in StageProgress.
- *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic).</p>
- *
+ * Tests for the stage unlock rules in StageProgress.= 
  * @author Jawad Chams
  */
 class StageProgressTest {

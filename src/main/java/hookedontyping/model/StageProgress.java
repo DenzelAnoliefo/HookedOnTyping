@@ -19,9 +19,6 @@ import java.util.List;
  * <p>Stage Results should call AccountManager.recordStageScore() first (so
  * the best score is up to date) and then recordResult(), then save.</p>
  *
- * <p>AI use: this whole file was first drafted with Claude (Anthropic) from
- * our design documents and wireframes.</p>
- *
  * @author Jawad Chams
  */
 public final class StageProgress {
