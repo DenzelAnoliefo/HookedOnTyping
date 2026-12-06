@@ -42,6 +42,7 @@ public class PlayerScreen extends BaseScreen {
     protected Node buildContent() {
     Button startGame = UiKit.primaryButton("Start New Game", 'S');
     // Start New Game always opens Sunny Shore stage 1 (FR25); Select Stage is for continuing.
+    // AI use: Claude Code (Anthropic) changed this line from resuming the last played stage.
     startGame.setOnAction(e -> screens.show(new GameplayScreen(screens, StageCatalog.getStage(1))));
 startGame.setMaxWidth(320);
 addShortcut(KeyCode.S, startGame);
