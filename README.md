@@ -73,11 +73,11 @@ The parental PIN is **2212**. It is required for **Create Account**, **Forgot Pa
 
 On a fresh installation, choose **Create Account**, enter the PIN, and create a username and password. Then log in with that account. For a local test, you can create username `DemoPlayer` with password `Fishing123`; these are suggested credentials, not a preinstalled account. The default password rule requires at least four characters without spaces.
 
-Open **Parent/Teacher Controls** from the Main Menu and enter **2212** to view player progress and statistics, reset statistics or high scores, and manage the password rule. These controls are part of the same application; no separate installation is needed. Use **Forgot Password** to reset a player's password after entering the PIN.
+Open **Parent/Teacher Controls** from the Main Menu and enter **2212** to view player progress and statistics and reset statistics or high scores. These controls are part of the same application; no separate installation is needed. Use **Forgot Password** to reset a player's password after entering the PIN.
 
 ## How to play
 
-1. Log in, then choose **Start New Game** to start the last-played stage from its beginning, or **Select Stage** to choose an unlocked stage.
+1. Log in, then choose **Start New Game** to start Sunny Shore stage 1, or **Select Stage** to choose an unlocked stage.
 2. Use the **Up** and **Down** arrow keys to move the fishing line. Type the displayed words to catch fish before they escape. Correctly typed letters change colour.
 3. Watch your score, lives, time, and words per minute at the top of the screen.
 4. Press **1** for Double Points or **2** for Freeze Water when the corresponding power-up is available.
