@@ -1,5 +1,10 @@
 package hookedontyping.model;
 
+/**
+ * Stores a player's best score for one stage and updates it when a higher score is earned.
+ *
+ * @author Jawad Chams
+ */
 public class LevelHighScore {
     private final int levelNumber;
     private int score;

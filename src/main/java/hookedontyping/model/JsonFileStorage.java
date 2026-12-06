@@ -6,7 +6,13 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
-/** One JSON document should be committed at a time ONLY! No GUI atm gg so if you're testing no more than 1 atm. I'll send the unit test file later I never want to see this stuff again */
+/**
+ * Saves and loads validated JSON data, keeps a backup, and preserves damaged files.
+ *
+ * <p>One JSON document should be committed at a time ONLY! No GUI atm gg so if you're testing no more than 1 atm. I'll send the unit test file later I never want to see this stuff again</p>
+ *
+ * @author Jawad Chams
+ */
 public class JsonFileStorage implements StorageService {
     private final Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
     private final Path main, temp, backup;

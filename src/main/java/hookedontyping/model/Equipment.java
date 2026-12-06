@@ -1,5 +1,10 @@
 package hookedontyping.model;
 
+/**
+ * Stores the player's rod and bait upgrade levels, from one to three.
+ *
+ * @author Jawad Chams
+ */
 public class Equipment {
     private int rodLevel = 1;
     private int baitLevel = 1;

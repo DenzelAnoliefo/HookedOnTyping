@@ -3,6 +3,11 @@ package hookedontyping.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Tracks current and last-played stages, completed stages, and unlocked stages.
+ *
+ * @author Jawad Chams
+ */
 public class SavedProgress {
     private int currentLevel;
     private int lastPlayedLevel;

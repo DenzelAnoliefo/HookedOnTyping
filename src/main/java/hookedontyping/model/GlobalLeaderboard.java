@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Maintains shared high scores, sorts the top entries, and restores default scores.
+ *
+ * @author Jawad Chams
+ */
 public class GlobalLeaderboard {
     private final List<LeaderboardEntry> entries = new ArrayList<>();
     public GlobalLeaderboard() { resetToDefaults(); }

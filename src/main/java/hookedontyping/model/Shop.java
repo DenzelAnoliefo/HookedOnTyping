@@ -1,5 +1,11 @@
 package hookedontyping.model;
 
+/**
+ * Handles rod and bait purchases and restores coins and equipment if saving fails.
+ *
+ * @author Jawad Chams
+ * @author Wenxi Yu
+ */
 public class Shop {
     private final AccountManager manager;
     public Shop(AccountManager manager) { this.manager = manager; }

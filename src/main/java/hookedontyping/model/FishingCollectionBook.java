@@ -3,6 +3,11 @@ package hookedontyping.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Tracks discovered fish species, catch counts, and the largest fish caught.
+ *
+ * @author Jawad Chams
+ */
 public class FishingCollectionBook {
     private final List<CollectionEntry> entries = new ArrayList<>();
     public void recordCatch(Fish fish) {

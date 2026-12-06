@@ -1,5 +1,10 @@
 package hookedontyping.model;
 
+/**
+ * Stores the catch count and largest recorded size for one fish species.
+ *
+ * @author Jawad Chams
+ */
 public class CollectionEntry {
     private final FishSpecies species;
     private int catchCount;

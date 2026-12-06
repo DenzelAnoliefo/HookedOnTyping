@@ -1,5 +1,10 @@
 package hookedontyping.model;
 
+/**
+ * Stores a leaderboard name, stage, score, and whether the entry is a built-in default.
+ *
+ * @author Jawad Chams
+ */
 public class LeaderboardEntry {
     private final String username;
     private final int levelNumber;
